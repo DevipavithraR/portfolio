@@ -1,6 +1,6 @@
 # Devi Pavithra R — 3D Portfolio
 
-A premium, motion-rich 3D portfolio for **Devi Pavithra R** — Full Stack Developer (Web, Mobile & AI-Integrated Systems). Built with React, Three.js and Framer Motion, with every piece of content sourced from the resume (`Devi_Pavithra_R_Resume.pdf`).
+A premium, motion-rich 3D portfolio for **Devi Pavithra R** — Full Stack Developer (Web, Mobile & AI-Integrated Systems). Built with React, Three.js and Framer Motion, with every piece of content sourced from the resume (`Devi_Pavithra_R_Resume_SoftwareEngineer.pdf`).
 
 ![Stack](https://img.shields.io/badge/React-18-61dafb) ![Three.js](https://img.shields.io/badge/Three.js-r169-white) ![Vite](https://img.shields.io/badge/Vite-5-646cff) ![Docker](https://img.shields.io/badge/Docker-ready-2496ed)
 
@@ -32,7 +32,7 @@ A premium, motion-rich 3D portfolio for **Devi Pavithra R** — Full Stack Devel
 ├── index.html                  # Entry HTML (fonts, meta)
 ├── public/
 │   ├── favicon.svg
-│   └── Devi_Pavithra_R_Resume.pdf   # Served for the "Download Résumé" button
+│   └── Devi_Pavithra_R_Resume_SoftwareEngineer.pdf   # Served for the "Download Résumé" button
 ├── src/
 │   ├── theme/theme.js          # ⭐ Single source of truth: palette, gradients,
 │   │                           #    typography, motion tokens, layout, shadows

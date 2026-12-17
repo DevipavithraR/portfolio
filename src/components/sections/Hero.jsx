@@ -141,7 +141,8 @@ export default function Hero({ ready }) {
           </Magnetic>
           <Magnetic>
             <a
-              href="/Devi_Pavithra_R_Resume.pdf"
+              href="/Devi_Pavithra_R_Resume_SoftwareEngineer.pdf"
+              download
               target="_blank"
               rel="noreferrer"
               className="group inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 font-display text-sm font-semibold text-white transition-colors duration-300 hover:border-primary/60 hover:bg-primary/10"
