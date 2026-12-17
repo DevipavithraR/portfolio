@@ -84,6 +84,17 @@ export const experience = [
 // ------------------------------------------------------------------ Projects
 export const projects = [
   {
+    id: 'menswear',
+    title: 'Menswear — 3D Custom-Print E-Commerce Platform',
+    category: 'Full-Stack · 3D · E-Commerce',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'WebGL', 'Fastify', 'Node.js', 'Prisma', 'PostgreSQL', 'Vercel'],
+    blurb:
+      'Full-stack custom-print platform with interactive 360° and on-model 3D garment visualization in raw WebGL, accurate artwork projection and print-placement validation. Concurrency-safe checkout with server-authoritative pricing, row-level locking and order state machines; an asset pipeline for 8,000+ designs using SHA-256, DCT perceptual hashing and Union-Find; plus session auth, RBAC, CSRF protection, rate limiting and audit logging.',
+    url: 'https://menswear-seven.vercel.app/',
+    accent: 'accent',
+    art: 'garment',
+  },
+  {
     id: 'wellness',
     title: 'Wellness — E-Commerce Web Application',
     category: 'Web · E-Commerce',
@@ -154,33 +165,33 @@ export const projects = [
     art: 'doc',
   },
   {
-    id: 'onboarding',
-    title: 'Teacher & Partner Onboarding Platform',
-    category: 'Enterprise · .NET',
-    stack: ['.NET (C#)', 'AngularJS'],
+    id: 'jiffy',
+    title: 'Jiffy — Cultural Exchange & Onboarding Platform',
+    category: 'Enterprise · Web · Azure',
+    stack: ['Angular', '.NET (C#)', 'SQL Server', 'Azure'],
     blurb:
-      'Independently developed onboarding and profile management workflows for teachers, staff and partners using .NET enterprise practices.',
+      'Independently developed onboarding and profile management workflows for teachers, staff and partners using .NET enterprise practices, plus an interactive flipbook with smooth page-flip animations showcasing company policies, achievements and goals. Deployed on Azure.',
     accent: 'accent',
     art: 'flow',
   },
   {
-    id: 'jiffy',
-    title: 'Jiffy — Cultural Exchange Platform & Interactive Flipbook',
-    category: 'Web · Motion',
-    stack: ['React', 'CSS3', 'Animation Libraries'],
+    id: 'ems',
+    title: 'Employee Management System',
+    category: 'Personal · Full Stack · MVC',
+    stack: ['PHP', 'Laravel', 'React', 'MySQL'],
     blurb:
-      'Digital flipbook created from the ground up with smooth page-flip animations showcasing company policies, achievements and goals.',
-    accent: 'primary',
-    art: 'flip',
+      'Full-stack employee management system built end-to-end on Laravel\'s MVC architecture with a React frontend, featuring attendance tracking and role-based access backed by MySQL.',
+    accent: 'accent',
+    art: 'grid',
   },
   {
-    id: 'personal',
-    title: 'Employee Management System & CGPA Calculator',
-    category: 'Personal · Full Stack',
-    stack: ['Laravel', 'React', 'PHP', 'MySQL', 'JavaScript'],
+    id: 'cgpa',
+    title: 'CGPA Calculator',
+    category: 'Personal · Web',
+    stack: ['Core PHP', 'HTML', 'CSS', 'JavaScript', 'MySQL'],
     blurb:
-      'Personal projects built end-to-end: full-stack employee management system with attendance tracking and role-based access, plus a CGPA calculator with dynamic inputs and real-time results.',
-    accent: 'accent',
+      'CGPA calculator built with core PHP and MySQL, with dynamic subject inputs and real-time results on a clean HTML, CSS and JavaScript interface.',
+    accent: 'primary',
     art: 'list',
   },
 ]

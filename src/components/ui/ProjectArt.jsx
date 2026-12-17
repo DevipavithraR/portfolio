@@ -61,6 +61,18 @@ export default function ProjectArt({ type, accent = 'primary', seed = 0 }) {
 /*  Motif compositions                                                 */
 /* ------------------------------------------------------------------ */
 const ART = {
+  garment: ({ stroke, strokeSoft, gradId }) => (
+    <g fill="none" strokeLinejoin="round">
+      <path d="M150 70 L120 90 L95 130 L125 145 L140 125 V235 H260 V125 L275 145 L305 130 L280 90 L250 70 C 240 90 160 90 150 70 Z" stroke={`url(#${gradId})`} strokeWidth="2" />
+      <path d="M150 70 C 160 90 240 90 250 70" stroke={stroke} strokeWidth="1.5" opacity="0.8" />
+      <ellipse cx="200" cy="165" rx="70" ry="14" stroke={strokeSoft} strokeWidth="1" strokeDasharray="4 4" />
+      <path d="M170 140 h60 v40 h-60 z" stroke="#22d3ee" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.9" />
+      <path d="M315 100 a30 30 0 0 1 0 100" stroke={strokeSoft} strokeWidth="1.5" />
+      <path d="M85 200 a30 30 0 0 1 0 -100" stroke={strokeSoft} strokeWidth="1.5" />
+      <circle cx="200" cy="160" r="3.5" fill="#8b5cf6" className="animate-pulse-soft" />
+      <text x="256" y="262" fill="#22d3ee" fontSize="11" fontFamily="monospace" opacity="0.9">360° · WebGL</text>
+    </g>
+  ),
   orbit: ({ stroke, strokeSoft, gradId }) => (
     <g fill="none">
       <circle cx="200" cy="150" r="95" stroke={strokeSoft} strokeWidth="1" />

@@ -50,6 +50,15 @@ function ProjectRow({ project, index }) {
       {/* artwork */}
       <Reveal className={cn('lg:col-span-7', flipped && 'lg:order-2')}>
         <motion.div style={{ y: artY }} className="relative">
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.title} live`}
+              className="absolute inset-0 z-10 rounded-3xl"
+            />
+          )}
           <div className="glow-card relative overflow-hidden rounded-3xl border border-line shadow-card transition-transform duration-500 will-change-transform hover:-translate-y-1.5">
             <div className="relative aspect-[4/3]">
               <ProjectArt type={project.art} accent={project.accent} seed={index} />
@@ -85,6 +94,18 @@ function ProjectRow({ project, index }) {
         <Reveal delay={0.22}>
           <p className="mt-4 text-[15px] leading-relaxed text-text-body">{project.blurb}</p>
         </Reveal>
+        {project.url && (
+          <Reveal delay={0.25}>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-1.5 font-mono text-[12px] text-accent transition-colors hover:text-white"
+            >
+              View live <ArrowUpRight size={14} />
+            </a>
+          </Reveal>
+        )}
         <Reveal delay={0.28}>
           <div className="mt-6 flex flex-wrap gap-2">
             {project.stack.map((tech) => (
