@@ -96,11 +96,11 @@ export const projects = [
   },
   {
     id: 'wellness',
-    title: 'Wellness — E-Commerce Web Application',
-    category: 'Web · E-Commerce',
-    stack: ['PHP', 'Laravel', 'MySQL', 'Razorpay API'],
+    title: 'Wellness — Multi-Vendor E-Commerce & Community Platform',
+    category: 'Full-Stack · Microservices · E-Commerce',
+    stack: ['Node.js', 'Express.js', 'React', 'Module Federation', 'Kotlin', 'Jetpack Compose', 'MySQL', 'Sequelize', 'Kubernetes', 'NGINX', 'Razorpay', 'Shiprocket'],
     blurb:
-      'Independently built a full-featured e-commerce platform from scratch — product listings, cart, checkout and order tracking — with Razorpay payments, automated status updates and multi-role email notifications.',
+      'Contributed to migrating a 57K+ LOC Laravel monolith into 12 domain microservices, an API gateway, 370+ REST endpoints, 8 micro-frontends and a native Android app. Built multi-vendor marketplace workflows — onboarding, subscriptions, inventory, order lifecycle, returns, refunds and commission-based settlements — with Razorpay, wallets, COD and Shiprocket integrated using HMAC-SHA256 verification, ACID transactions and row-level locking.',
     accent: 'primary',
     art: 'orbit',
   },
