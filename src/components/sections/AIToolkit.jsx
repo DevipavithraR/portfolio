@@ -101,6 +101,11 @@ function Terminal() {
   useEffect(() => {
     if (!inView) return undefined
 
+    // Always start from a clean terminal so a re-run of this effect
+    // (hot reload, StrictMode) can never append a second copy of the output.
+    setLines([])
+    setCurrent('')
+
     let lineIndex = 0
     let charIndex = 0
     let timer
@@ -141,12 +146,12 @@ function Terminal() {
         <span className="h-3 w-3 rounded-full bg-[#28c840]" />
         <span className="ml-3 inline-flex items-center gap-2 font-mono text-[11px] text-text-low">
           <TerminalSquare size={13} />
-          devi@arffy — agentic-workflow
+          devi — agent-workflow
         </span>
       </div>
 
       {/* body */}
-      <div className="min-h-[380px] space-y-2 p-6 font-mono text-[13px] leading-relaxed md:min-h-[420px]">
+      <div className="min-h-[200px] space-y-2 p-6 font-mono text-[13px] leading-relaxed md:min-h-[220px]">
         {lines.map((line, i) =>
           line.prompt ? (
             <p key={i} className="text-white">

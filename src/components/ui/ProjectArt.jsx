@@ -61,6 +61,66 @@ export default function ProjectArt({ type, accent = 'primary', seed = 0 }) {
 /*  Motif compositions                                                 */
 /* ------------------------------------------------------------------ */
 const ART = {
+  pos: ({ stroke, strokeSoft, gradId }) => (
+    <g fill="none">
+      {/* phone */}
+      <rect x="70" y="45" width="110" height="210" rx="16" stroke={`url(#${gradId})`} strokeWidth="2" />
+      <path d="M110 55 H140" stroke={strokeSoft} strokeWidth="2" strokeLinecap="round" />
+      <g stroke={stroke} strokeWidth="2" strokeLinecap="round" opacity="0.85">
+        <path d="M88 90 H130 M160 90 H164" />
+        <path d="M88 112 H122 M160 112 H164" />
+        <path d="M88 134 H138 M160 134 H164" />
+      </g>
+      <path d="M88 160 H162" stroke={strokeSoft} strokeWidth="1" />
+      <rect x="88" y="200" width="74" height="30" rx="8" stroke="#22d3ee" strokeWidth="1.5" />
+      {/* receipt */}
+      <path d="M230 60 H330 V230 l-10 -8 -10 8 -10 -8 -10 8 -10 -8 -10 8 -10 -8 -10 8 -10 -8 Z" stroke={strokeSoft} strokeWidth="1.5" />
+      <g stroke={stroke} strokeWidth="2" strokeLinecap="round" opacity="0.8">
+        <path d="M246 90 H314 M246 110 H300 M246 130 H310" />
+      </g>
+      <path d="M246 160 H314" stroke={strokeSoft} strokeWidth="1" strokeDasharray="3 3" />
+      <path d="M246 182 H280 M296 182 H314" stroke="#22d3ee" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="205" cy="150" r="4" fill="#8b5cf6" className="animate-pulse-soft" />
+      <path d="M185 150 H225" stroke={strokeSoft} strokeWidth="1.5" strokeDasharray="4 4" />
+    </g>
+  ),
+  records: ({ stroke, strokeSoft, gradId }) => (
+    <g fill="none" strokeLinecap="round">
+      <rect x="80" y="60" width="240" height="180" rx="12" stroke={strokeSoft} strokeWidth="1.5" />
+      <path d="M80 100 H320" stroke={strokeSoft} strokeWidth="1" />
+      {/* heartbeat */}
+      <path d="M100 170 H150 L162 135 L180 205 L196 150 L208 170 H300" stroke={`url(#${gradId})`} strokeWidth="2.5" strokeLinejoin="round" />
+      <circle cx="300" cy="170" r="4" fill="#22d3ee" className="animate-pulse-soft" />
+      {/* medical cross */}
+      <path d="M118 74 v14 M111 81 h14" stroke="#22d3ee" strokeWidth="2" />
+      <path d="M150 81 H220" stroke={stroke} strokeWidth="2" opacity="0.7" />
+      <path d="M100 215 H180 M200 215 H240" stroke={strokeSoft} strokeWidth="1.5" />
+      <circle cx="290" cy="82" r="4" fill="#8b5cf6" />
+    </g>
+  ),
+  exam: ({ stroke, strokeSoft, gradId }) => (
+    <g fill="none" strokeLinecap="round">
+      <rect x="60" y="55" width="170" height="190" rx="10" stroke={strokeSoft} strokeWidth="1.5" />
+      <g stroke={stroke} strokeWidth="2" opacity="0.85">
+        <path d="M80 85 H190" />
+        <path d="M80 100 H160" />
+      </g>
+      <g strokeWidth="1.5">
+        <circle cx="88" cy="138" r="7" stroke={strokeSoft} />
+        <circle cx="88" cy="168" r="7" stroke="#22d3ee" />
+        <circle cx="88" cy="198" r="7" stroke={strokeSoft} />
+        <path d="M84 168 l3 3 6 -7" stroke="#22d3ee" strokeLinejoin="round" />
+        <path d="M110 138 H200 M110 168 H190 M110 198 H205" stroke={strokeSoft} />
+      </g>
+      {/* timer */}
+      <circle cx="295" cy="125" r="45" stroke={`url(#${gradId})`} strokeWidth="2.5" />
+      <circle cx="295" cy="125" r="36" stroke={strokeSoft} strokeWidth="1" strokeDasharray="3 5" />
+      <path d="M295 125 V98 M295 125 L313 137" stroke="#22d3ee" strokeWidth="2.5" />
+      <circle cx="295" cy="125" r="4" fill="#8b5cf6" className="animate-pulse-soft" />
+      <rect x="255" y="190" width="80" height="26" rx="8" stroke={strokeSoft} strokeWidth="1.5" />
+      <path d="M270 203 H320" stroke={stroke} strokeWidth="2" opacity="0.7" />
+    </g>
+  ),
   garment: ({ stroke, strokeSoft, gradId }) => (
     <g fill="none" strokeLinejoin="round">
       <path d="M150 70 L120 90 L95 130 L125 145 L140 125 V235 H260 V125 L275 145 L305 130 L280 90 L250 70 C 240 90 160 90 150 70 Z" stroke={`url(#${gradId})`} strokeWidth="2" />

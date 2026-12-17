@@ -60,7 +60,7 @@ function TimelineRow({ job, index }) {
 
       {/* card */}
       <Reveal
-        className={`pl-14 md:pl-0 ${left ? 'md:col-start-1 md:pr-4 md:text-right' : 'md:col-start-2 md:pl-4'}`}
+        className={`pl-14 md:pl-0 ${left ? 'md:col-start-1 md:pr-4' : 'md:col-start-2 md:pl-4'}`}
       >
         <article
           className={`glow-card group relative rounded-3xl border border-line bg-surface-light/70 p-7 transition-colors duration-300 hover:border-primary/40 md:p-8 ${
@@ -77,7 +77,7 @@ function TimelineRow({ job, index }) {
             {job.company} · {job.place}
           </p>
 
-          <ul className={`mt-5 space-y-3 ${left ? 'md:[direction:rtl] md:[&>li]:[direction:ltr]' : ''}`}>
+          <ul className="mt-5 space-y-3">
             {job.points.map((point) => (
               <li key={point} className="flex gap-3 text-sm leading-relaxed text-text-body">
                 <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-primary to-accent" />
@@ -86,7 +86,7 @@ function TimelineRow({ job, index }) {
             ))}
           </ul>
 
-          <div className={`mt-6 flex flex-wrap gap-2 ${left ? 'md:justify-end' : ''}`}>
+          <div className="mt-6 flex flex-wrap gap-2">
             {job.tags.map((tag) => (
               <span
                 key={tag}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { LayoutTemplate, Server, Smartphone, Database, Compass, Move3d } from 'lucide-react'
+import { LayoutTemplate, Server, Smartphone, Database, Compass, Cpu, Move3d } from 'lucide-react'
 import SectionHeading from '../ui/SectionHeading'
 import Reveal, { RevealGroup, RevealItem } from '../ui/Reveal'
 import { useIsMobile } from '../../hooks/useMediaQuery'
@@ -12,6 +12,7 @@ const ICONS = {
   smartphone: Smartphone,
   database: Database,
   compass: Compass,
+  cpu: Cpu,
 }
 
 export default function Skills() {
