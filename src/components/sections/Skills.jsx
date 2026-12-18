@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { animate, motion, useInView } from 'framer-motion'
 import { LayoutTemplate, Server, Smartphone, Database, Compass, Cpu, Move3d } from 'lucide-react'
 import SectionHeading from '../ui/SectionHeading'
 import Reveal, { RevealGroup, RevealItem } from '../ui/Reveal'
@@ -64,20 +64,33 @@ export default function Skills() {
 function SkillBar({ name, level }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-40px' })
+  const [shown, setShown] = useState(0)
+
+  useEffect(() => {
+    if (!inView) return undefined
+    const controls = animate(0, level, {
+      duration: 1.3,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => setShown(Math.round(v)),
+    })
+    return () => controls.stop()
+  }, [inView, level])
 
   return (
     <li ref={ref}>
       <div className="mb-1.5 flex items-center justify-between text-[13px]">
         <span className="text-text-body">{name}</span>
-        <span className="font-mono text-[11px] text-text-low">{level}%</span>
+        <span className="font-mono text-[11px] tabular-nums text-text-low">{shown}%</span>
       </div>
       <div className="h-1 overflow-hidden rounded-full bg-white/10">
         <motion.span
           initial={{ width: 0 }}
           animate={inView ? { width: `${level}%` } : {}}
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="block h-full rounded-full bg-brand-gradient"
-        />
+          className="relative block h-full overflow-hidden rounded-full bg-brand-gradient"
+        >
+          <span className="absolute inset-y-0 -left-1/3 w-1/3 animate-[barShine_2.8s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+        </motion.span>
       </div>
     </li>
   )
@@ -86,20 +99,29 @@ function SkillBar({ name, level }) {
 /* ------------------------------------------------------------------ */
 /*  Interactive 3D tag sphere — CSS 3D transforms + rAF, drag to spin  */
 /* ------------------------------------------------------------------ */
+const TAG_COLORS = ['#a78bfa', '#67e8f9', '#f9a8d4', '#86efac', '#fcd34d', '#93c5fd']
+
 function SkillSphere() {
   const isMobile = useIsMobile()
-  const RADIUS = isMobile ? 125 : 170
+  const RADIUS = isMobile ? 130 : 185
 
   // Fibonacci-distributed points on a sphere
   const tags = useMemo(() => {
-    const all = skillGroups.flatMap((g) => g.skills.map((s) => s.name))
-    const picked = all.filter((_, i) => i % 2 === 0).slice(0, 34)
+    // interleave groups so every category is spread across the sphere
+    const max = Math.max(...skillGroups.map((g) => g.skills.length))
+    const picked = []
+    for (let r = 0; r < max; r += 1) {
+      skillGroups.forEach((g, gi) => {
+        if (g.skills[r]) picked.push({ name: g.skills[r].name, gi })
+      })
+    }
     const N = picked.length
-    return picked.map((name, i) => {
+    return picked.map(({ name, gi }, i) => {
       const phi = Math.acos(-1 + (2 * i + 1) / N)
       const theta = Math.sqrt(N * Math.PI) * phi
       return {
         name,
+        color: TAG_COLORS[gi % TAG_COLORS.length],
         x: RADIUS * Math.cos(theta) * Math.sin(phi),
         y: RADIUS * Math.sin(theta) * Math.sin(phi),
         z: RADIUS * Math.cos(phi),
@@ -110,6 +132,7 @@ function SkillSphere() {
   const containerRef = useRef(null)
   const rotation = useRef({ rx: -0.3, ry: 0.5 })
   const dragging = useRef(false)
+  const hovering = useRef(false)
   const last = useRef({ x: 0, y: 0 })
 
   useEffect(() => {
@@ -121,7 +144,7 @@ function SkillSphere() {
 
     const tick = () => {
       const rot = rotation.current
-      if (!dragging.current) rot.ry += 0.0032
+      if (!dragging.current && !hovering.current) rot.ry += 0.0032
 
       const cosRy = Math.cos(rot.ry)
       const sinRy = Math.sin(rot.ry)
@@ -167,7 +190,8 @@ function SkillSphere() {
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={stopDrag}
-      onPointerLeave={stopDrag}
+      onPointerEnter={() => { hovering.current = true }}
+      onPointerLeave={() => { hovering.current = false; stopDrag() }}
       data-cursor="hover"
       aria-label="Interactive 3D sphere of skills — drag to rotate"
     >
@@ -179,8 +203,8 @@ function SkillSphere() {
           <span
             key={tag.name}
             data-skill-tag
-            className="absolute left-0 top-0 whitespace-nowrap rounded-full border border-line bg-ink-700/85 px-3.5 py-1.5 font-mono text-[11px] text-text-body backdrop-blur-sm"
-            style={{ transform: `translate(-50%, -50%) translate3d(${tag.x}px, ${tag.y}px, 0)` }}
+            className="absolute left-0 top-0 whitespace-nowrap rounded-full border bg-ink-700/85 px-3.5 py-1.5 font-mono text-[11px] backdrop-blur-sm"
+            style={{ color: tag.color, borderColor: `${tag.color}44`, transform: `translate(-50%, -50%) translate3d(${tag.x}px, ${tag.y}px, 0)` }}
           >
             {tag.name}
           </span>

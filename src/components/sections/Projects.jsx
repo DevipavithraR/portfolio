@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import SectionHeading from '../ui/SectionHeading'
 import Reveal from '../ui/Reveal'
@@ -11,7 +11,12 @@ import { cn } from '../../lib/utils'
  * Featured work — alternating editorial rows with parallax artwork,
  * tilt hover, and scroll-linked image translation for depth.
  */
+const FILTERS = ['All', 'AI', 'Full-Stack', 'Mobile', 'Enterprise']
+
 export default function Projects() {
+  const [filter, setFilter] = useState('All')
+  const visible = filter === 'All' ? projects : projects.filter((p) => p.groups.includes(filter))
+
   return (
     <section id="work" className="relative py-28 md:py-36">
       <div className="container-x">
@@ -25,17 +30,57 @@ export default function Projects() {
           }
         />
 
-        <div className="mt-20 space-y-24 md:space-y-32">
-          {projects.map((project, i) => (
-            <ProjectRow key={project.id} project={project} index={i} />
-          ))}
+        <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+          {FILTERS.map((f) => {
+            const count = f === 'All' ? projects.length : projects.filter((p) => p.groups.includes(f)).length
+            const active = filter === f
+            return (
+              <button
+                key={f}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                data-cursor="hover"
+                onClick={() => setFilter(f)}
+                className="relative rounded-full border border-line px-5 py-2 font-mono text-[12px] text-text-body transition-colors hover:text-white"
+              >
+                {active && (
+                  <motion.span
+                    layoutId="project-filter-pill"
+                    className="absolute inset-0 rounded-full bg-brand-gradient shadow-glow"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className={cn('relative z-10', active && 'text-white')}>
+                  {f} <span className="opacity-60">{count}</span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-16 space-y-24 md:space-y-32">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={filter}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.35 }}
+              className="space-y-24 md:space-y-32"
+            >
+              {visible.map((project, i) => (
+                <ProjectRow key={project.id} project={project} index={i} total={visible.length} />
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
   )
 }
 
-function ProjectRow({ project, index }) {
+function ProjectRow({ project, index, total }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const artY = useTransform(scrollYProgress, [0, 1], [40, -40])
@@ -66,7 +111,7 @@ function ProjectRow({ project, index }) {
 
             {/* index chip */}
             <span className="absolute left-5 top-5 rounded-full border border-white/10 bg-ink/70 px-3 py-1 font-mono text-[11px] text-white/80 backdrop-blur-sm">
-              {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+              {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </span>
 
             {/* hover veil */}
@@ -108,13 +153,18 @@ function ProjectRow({ project, index }) {
         )}
         <Reveal delay={0.28}>
           <div className="mt-6 flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <span
+            {project.stack.map((tech, ti) => (
+              <motion.span
                 key={tech}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.03 * ti, duration: 0.35 }}
+                whileHover={{ y: -3 }}
                 className="rounded-full border border-line bg-white/[0.03] px-3.5 py-1.5 font-mono text-[11px] text-text-low transition-colors duration-300 hover:border-accent/50 hover:text-white"
               >
                 {tech}
-              </span>
+              </motion.span>
             ))}
           </div>
         </Reveal>

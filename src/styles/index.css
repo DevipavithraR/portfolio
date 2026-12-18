@@ -179,3 +179,8 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes barShine {
+  0% { transform: translateX(0); }
+  60%, 100% { transform: translateX(450%); }
+}

@@ -64,6 +64,14 @@ export const experience = [
       'Designed, optimized, and deployed MySQL and PostgreSQL databases, implementing complete CI/CD pipelines and Docker-based deployments.',
       'Collaborated across UI/UX, QA, and DevOps teams while independently owning full product delivery from concept to release.',
     ],
+    highlights: [
+      { name: 'HMS', text: 'Hospital platform with database-per-service PostgreSQL, Kafka event choreography, 12 React micro-frontends on Module Federation, API-gateway IDOR protection and row-locked slot generation against double-booking.' },
+      { name: 'HRMS Recruitment', text: 'Quarkus/Kotlin microservice and React micro-frontend with an AI exam generator (Groq → Gemini fallback, schema-enforced JSON, SHA-256 dedup), token-gated anti-cheat runner and Meet/Teams interview scheduling.' },
+      { name: 'Adept', text: 'Google ADK + FastAPI + LiteLLM voice and text assistant; refactored ~18,000 lines of legacy code into modular agent packages.' },
+      { name: 'AI-RJ', text: 'Multi-agent 24×7 broadcast with MCP tool servers, TF-IDF RAG, hallucination guardrails and a 10-minute lookahead playout buffer on Liquidsoap / Icecast.' },
+      { name: 'Attendify', text: 'Edge pipeline with YOLOv12, ByteTrack, ArcFace and OpenVINO head-pose filtering plus a self-retraining loop; GitLab CI/CD with ArgoCD on Kubernetes.' },
+      { name: 'Mobile', text: 'Native Android app for Wellness (Kotlin, Jetpack Compose, 40+ screens, Razorpay) and the Yellow Helmets Flutter app (63 screens, 4 roles, Razorpay subscriptions, FCM).' },
+    ],
     tags: ['React.js', 'Angular JS', 'Python', '.NET', 'Node.js', 'Kotlin', 'Flutter', 'Retrofit', 'MySQL', 'PostgreSQL', 'CI/CD', 'Docker'],
   },
   {
@@ -85,6 +93,7 @@ export const experience = [
 export const projects = [
   {
     id: 'menswear',
+    groups: ['Full-Stack'],
     title: 'Menswear — 3D Custom-Print E-Commerce Platform',
     category: 'Full-Stack · 3D · E-Commerce',
     stack: ['React', 'Vite', 'Tailwind CSS', 'WebGL', 'Fastify', 'Node.js', 'Prisma', 'PostgreSQL', 'Vercel'],
@@ -96,6 +105,7 @@ export const projects = [
   },
   {
     id: 'wellness',
+    groups: ['Full-Stack', 'Mobile'],
     title: 'Wellness — Multi-Vendor E-Commerce & Community Platform',
     category: 'Full-Stack · Microservices · E-Commerce',
     stack: ['Node.js', 'Express.js', 'React', 'Module Federation', 'Kotlin', 'Jetpack Compose', 'MySQL', 'Sequelize', 'Kubernetes', 'NGINX', 'Razorpay', 'Shiprocket'],
@@ -106,6 +116,7 @@ export const projects = [
   },
   {
     id: 'attendance',
+    groups: ['AI'],
     title: 'Attendify — AI-Powered Face Recognition & Attendance System',
     category: 'AI · Computer Vision · Full-Stack',
     stack: ['Python', 'YOLO', 'ByteTrack', 'ArcFace', 'DeepFace', 'OpenVINO', 'Node.js', 'Express.js', 'MySQL', 'React', 'Redux Toolkit', 'Kubernetes'],
@@ -116,6 +127,7 @@ export const projects = [
   },
   {
     id: 'hrms',
+    groups: ['Enterprise'],
     title: 'HRMS — Enterprise Human Resource & Payroll Management Platform',
     category: 'Enterprise · Microservices · HR Tech',
     stack: ['Kotlin', 'Quarkus', 'React', 'Vite', 'Module Federation', 'PostgreSQL', 'Apache Kafka', 'WebSockets', 'Hibernate', 'Flyway', 'Docker', 'Kubernetes', 'Nexus', 'NGINX'],
@@ -126,6 +138,7 @@ export const projects = [
   },
   {
     id: 'hms',
+    groups: ['Enterprise', 'AI'],
     title: 'HMS — Multi-Tenant Hospital Management & EHR Platform',
     category: 'Healthcare · Microservices · AI',
     stack: ['Kotlin', 'Quarkus', 'React', 'Module Federation', 'Jetpack Compose', 'PostgreSQL', 'Apache Kafka', 'Python', 'FastAPI', 'Google ADK', 'LiteLLM', 'MongoDB', 'Docker', 'Kubernetes'],
@@ -135,7 +148,19 @@ export const projects = [
     art: 'records',
   },
   {
+    id: 'adept',
+    groups: ['AI'],
+    title: 'Adept — Healthcare AI Voice & Text Assistant',
+    category: 'AI · Healthcare · Multi-Agent',
+    stack: ['Python', 'FastAPI', 'Google ADK', 'LiteLLM', 'Gemini', 'Faster-Whisper', 'Google Cloud Speech', 'MongoDB'],
+    blurb:
+      'Voice and text healthcare assistant built on Google ADK, FastAPI and LiteLLM across Gemini and open-source LLMs, with Google Cloud Speech and Faster-Whisper speech pipelines. Refactored ~18,000 lines of legacy code into modular agent packages.',
+    accent: 'primary',
+    art: 'chat',
+  },
+  {
     id: 'hr-saas',
+    groups: ['Mobile', 'Enterprise'],
     title: 'HR SaaS — Multi-Tenant Hotel & Restaurant ERP Platform',
     category: 'Mobile · Android · ERP',
     stack: ['Kotlin', 'Jetpack Compose', 'Retrofit', 'OkHttp', 'StateFlow', 'Gradle', 'Quarkus', 'PostgreSQL', 'React Micro-frontends', 'Docker', 'Kubernetes'],
@@ -146,6 +171,7 @@ export const projects = [
   },
   {
     id: 'teztgo',
+    groups: ['Full-Stack', 'Mobile'],
     title: 'Teztgo — Medical Examination & Learning Management Platform',
     category: 'EdTech · Mobile · Full-Stack',
     stack: ['Flutter', 'Dart', 'Angular 17', 'NestJS', 'TypeScript', 'Prisma ORM', 'MySQL', 'Tesseract OCR', 'Instamojo', 'Docker', 'Kubernetes'],
@@ -156,6 +182,7 @@ export const projects = [
   },
   {
     id: 'ai-rj',
+    groups: ['AI'],
     title: 'AI-RJ — Autonomous 24×7 AI Radio Broadcasting Platform',
     category: 'AI · Generative · Streaming',
     stack: ['Python', 'FastAPI', 'Asyncio', 'LLM', 'RAG', 'TTS', 'React', 'PostgreSQL', 'Redis', 'Liquidsoap', 'Icecast', 'FFmpeg', 'Docker', 'Kubernetes', 'Prometheus', 'Grafana'],
@@ -166,6 +193,7 @@ export const projects = [
   },
   {
     id: 'yellow-helmets',
+    groups: ['Full-Stack', 'Mobile'],
     title: 'Yellow Helmets — Location-Based Blue-Callar Job Marketplace',
     category: 'Backend · Marketplace · Real-Time',
     stack: ['NestJS', 'TypeScript', 'MongoDB', 'Prisma ORM', 'Socket.IO', 'Stripe', 'Razorpay', 'Twilio', 'Firebase', 'Docker', 'Kubernetes', 'GitLab CI', 'Jest'],
@@ -175,7 +203,30 @@ export const projects = [
     art: 'grid',
   },
   {
+    id: 'ai-caller',
+    groups: ['AI', 'Full-Stack'],
+    title: 'AI Caller Platform',
+    category: 'AI · Telephony · Full-Stack',
+    stack: ['React', 'Svelte', 'Python'],
+    blurb:
+      'Platform for AI-driven calling with virtual phone numbers, OTP authentication and three access levels — Admin, Super Admin and User.',
+    accent: 'accent',
+    art: 'wave',
+  },
+  {
+    id: 'salon-agent',
+    groups: ['AI'],
+    title: 'AI Chatbot & Salon Appointment Agent',
+    category: 'AI · Agentic · Real-Time',
+    stack: ['React', 'Python', 'WebSockets', 'LLMs'],
+    blurb:
+      'Real-time agentic booking assistant for salon appointments — chats over WebSockets, prevents double-booking and proposes alternate slots when a requested time is taken.',
+    accent: 'primary',
+    art: 'list',
+  },
+  {
     id: 'truck',
+    groups: ['Full-Stack'],
     title: 'Truck Logistics — Concrete Mixing & Delivery Automation',
     category: 'Web · Logistics',
     stack: ['React', 'Node.js', 'MySQL'],
@@ -186,6 +237,7 @@ export const projects = [
   },
   {
     id: 'ebook',
+    groups: ['AI'],
     title: 'E-Book DOCX to XML Conversion Tool',
     category: 'AI · Document Engineering',
     stack: ['Python', 'Streamlit', 'Google Vision API'],
@@ -196,6 +248,7 @@ export const projects = [
   },
   {
     id: 'jiffy',
+    groups: ['Enterprise'],
     title: 'Jiffy — Cultural Exchange & Onboarding Platform',
     category: 'Enterprise · Web · Azure',
     stack: ['Angular', '.NET (C#)', 'SQL Server', 'Azure'],
@@ -205,7 +258,19 @@ export const projects = [
     art: 'flow',
   },
   {
+    id: 'metropolis',
+    groups: ['Enterprise'],
+    title: 'Metropolis Hospital Ticketing Tool',
+    category: 'Healthcare · Internal Tool · Internship',
+    stack: ['PHP', 'MySQL', 'VPN deployment'],
+    blurb:
+      'Built and maintained end-to-end during the KiteCareer internship: nine patient-service modules with support tickets and SLA tracking, optimized MySQL queries and secure VPN-based deployment.',
+    accent: 'accent',
+    art: 'records',
+  },
+  {
     id: 'ems',
+    groups: ['Full-Stack'],
     title: 'Employee Management System',
     category: 'Personal · Full Stack · MVC',
     stack: ['PHP', 'Laravel', 'React', 'MySQL'],
@@ -216,6 +281,7 @@ export const projects = [
   },
   {
     id: 'cgpa',
+    groups: ['Full-Stack'],
     title: 'CGPA Calculator',
     category: 'Personal · Web',
     stack: ['Core PHP', 'HTML', 'CSS', 'JavaScript', 'MySQL'],
@@ -241,6 +307,7 @@ export const skillGroups = [
       { name: 'Tailwind CSS', level: 86 },
       { name: 'WebGL', level: 65 },
       { name: 'HTML & CSS', level: 92 },
+      { name: 'Svelte', level: 66 },
     ],
   },
   {
@@ -256,6 +323,8 @@ export const skillGroups = [
       { name: 'PHP & Laravel', level: 82 },
       { name: 'Microservices & API Gateway', level: 82 },
       { name: 'Kafka & WebSockets', level: 74 },
+      { name: 'Java', level: 70 },
+      { name: 'MQTT', level: 68 },
     ],
   },
   {
@@ -277,6 +346,9 @@ export const skillGroups = [
       { name: 'Google ADK & LiteLLM', level: 72 },
       { name: 'Text-to-Speech & STT', level: 72 },
       { name: 'Tesseract OCR', level: 74 },
+      { name: 'MCP Tool Servers', level: 72 },
+      { name: 'OpenVINO & Faster-Whisper', level: 70 },
+      { name: 'Groq & Gemini APIs', level: 74 },
     ],
   },
   {
@@ -290,6 +362,7 @@ export const skillGroups = [
       { name: 'Redis', level: 72 },
       { name: 'Docker & Kubernetes', level: 80 },
       { name: 'CI/CD (GitLab CI)', level: 78 },
+      { name: 'ArgoCD (GitOps)', level: 70 },
       { name: 'Azure', level: 70 },
     ],
   },
